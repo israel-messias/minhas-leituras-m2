@@ -26,17 +26,25 @@ class FirebaseAuthService implements AuthService {
   final FirebaseAuth _auth;
 
   @override
-  Stream<AppUser?> authStateChanges() => _auth
-      .authStateChanges()
-      .map((u) => u == null ? null : AppUser(uid: u.uid, email: u.email));
+  Stream<AppUser?> authStateChanges() => _auth.authStateChanges().map(
+    (u) => u == null ? null : AppUser(uid: u.uid, email: u.email),
+  );
 
   @override
-  Future<void> signIn(String email, String password) =>
-      _wrap(() => _auth.signInWithEmailAndPassword(email: email.trim(), password: password));
+  Future<void> signIn(String email, String password) => _wrap(
+    () => _auth.signInWithEmailAndPassword(
+      email: email.trim(),
+      password: password,
+    ),
+  );
 
   @override
-  Future<void> signUp(String email, String password) =>
-      _wrap(() => _auth.createUserWithEmailAndPassword(email: email.trim(), password: password));
+  Future<void> signUp(String email, String password) => _wrap(
+    () => _auth.createUserWithEmailAndPassword(
+      email: email.trim(),
+      password: password,
+    ),
+  );
 
   @override
   Future<void> signOut() => _auth.signOut();
@@ -47,18 +55,20 @@ class FirebaseAuthService implements AuthService {
     } on FirebaseAuthException catch (e) {
       throw AppFailure(messageFor(e.code), kind: FailureKind.auth);
     } catch (_) {
-      throw const AppFailure('Não foi possível autenticar. Verifique a conexão.',
-          kind: FailureKind.network);
+      throw const AppFailure(
+        'Não foi possível autenticar. Verifique a conexão.',
+        kind: FailureKind.network,
+      );
     }
   }
 
   /// Mensagens seguras: não revelam se o e-mail existe.
   static String messageFor(String code) => switch (code) {
-        'invalid-email' => 'E-mail inválido.',
-        'weak-password' => 'A senha precisa ter ao menos 6 caracteres.',
-        'email-already-in-use' => 'Não foi possível criar a conta com este e-mail.',
-        'network-request-failed' => 'Sem conexão. Tente novamente.',
-        'too-many-requests' => 'Muitas tentativas. Aguarde e tente novamente.',
-        _ => 'E-mail ou senha incorretos.',
-      };
+    'invalid-email' => 'E-mail inválido.',
+    'weak-password' => 'A senha precisa ter ao menos 6 caracteres.',
+    'email-already-in-use' => 'Não foi possível criar a conta com este e-mail.',
+    'network-request-failed' => 'Sem conexão. Tente novamente.',
+    'too-many-requests' => 'Muitas tentativas. Aguarde e tente novamente.',
+    _ => 'E-mail ou senha incorretos.',
+  };
 }

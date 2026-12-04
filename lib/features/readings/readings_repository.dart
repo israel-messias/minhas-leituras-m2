@@ -26,9 +26,9 @@ class ReadingsRepository {
     required ReadingsLocalCache cache,
     this.timeout = const Duration(seconds: 8),
     DateTime Function()? clock,
-  })  : _remote = remote,
-        _cache = cache,
-        _clock = clock ?? DateTime.now;
+  }) : _remote = remote,
+       _cache = cache,
+       _clock = clock ?? DateTime.now;
 
   final ReadingsRemoteSource _remote;
   final ReadingsLocalCache _cache;
@@ -44,10 +44,16 @@ class ReadingsRepository {
     } catch (_) {
       final cached = _cache.load(uid);
       if (cached != null) {
-        return ReadingsResult(cached.items, DataOrigin.cache, savedAt: cached.savedAt);
+        return ReadingsResult(
+          cached.items,
+          DataOrigin.cache,
+          savedAt: cached.savedAt,
+        );
       }
-      throw const AppFailure('Sem conexão e nenhum dado salvo neste aparelho.',
-          kind: FailureKind.network);
+      throw const AppFailure(
+        'Sem conexão e nenhum dado salvo neste aparelho.',
+        kind: FailureKind.network,
+      );
     }
   }
 
@@ -64,11 +70,15 @@ class ReadingsRepository {
     try {
       return await action().timeout(timeout);
     } on TimeoutException {
-      throw const AppFailure('O servidor não respondeu. A alteração não foi salva.',
-          kind: FailureKind.timeout);
+      throw const AppFailure(
+        'O servidor não respondeu. A alteração não foi salva.',
+        kind: FailureKind.timeout,
+      );
     } catch (_) {
-      throw const AppFailure('Não foi possível salvar. Verifique a conexão.',
-          kind: FailureKind.server);
+      throw const AppFailure(
+        'Não foi possível salvar. Verifique a conexão.',
+        kind: FailureKind.server,
+      );
     }
   }
 }

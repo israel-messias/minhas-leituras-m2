@@ -40,7 +40,11 @@ class _SearchPageState extends State<SearchPage> {
     if (error == null) setState(() => _added.add(book.title));
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(error ?? '"${book.title}" adicionado à sua lista')));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(error ?? '"${book.title}" adicionado à sua lista'),
+        ),
+      );
   }
 
   @override
@@ -71,8 +75,10 @@ class _SearchPageState extends State<SearchPage> {
           ),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 12),
-            child: Text('Fonte: Open Library (openlibrary.org)',
-                style: TextStyle(fontSize: 12)),
+            child: Text(
+              'Fonte: Open Library (openlibrary.org)',
+              style: TextStyle(fontSize: 12),
+            ),
           ),
           Expanded(
             child: ListenableBuilder(
@@ -88,48 +94,55 @@ class _SearchPageState extends State<SearchPage> {
   Widget _results(ViewState<List<BookInfo>>? state) {
     return switch (state) {
       null => const Center(child: Text('Busque por título ou autor.')),
-      LoadingState() => const Center(key: Key('search_loading'), child: CircularProgressIndicator()),
+      LoadingState() => const Center(
+        key: Key('search_loading'),
+        child: CircularProgressIndicator(),
+      ),
       EmptyState() => const Center(
-          key: Key('search_empty'), child: Text('Nenhum livro encontrado.')),
+        key: Key('search_empty'),
+        child: Text('Nenhum livro encontrado.'),
+      ),
       ErrorState(:final message) => Center(
-          key: const Key('search_error'),
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.error_outline, size: 48),
-                const SizedBox(height: 8),
-                Text(message, textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                FilledButton(
-                  key: const Key('search_retry'),
-                  onPressed: widget.viewModel.retry,
-                  child: const Text('Tentar novamente'),
-                ),
-              ],
-            ),
+        key: const Key('search_error'),
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.error_outline, size: 48),
+              const SizedBox(height: 8),
+              Text(message, textAlign: TextAlign.center),
+              const SizedBox(height: 12),
+              FilledButton(
+                key: const Key('search_retry'),
+                onPressed: widget.viewModel.retry,
+                child: const Text('Tentar novamente'),
+              ),
+            ],
           ),
         ),
+      ),
       SuccessState(:final data) => ListView.builder(
-          key: const Key('search_results'),
-          itemCount: data.length,
-          itemBuilder: (context, i) {
-            final b = data[i];
-            final added = _added.contains(b.title);
-            final year = b.firstPublishYear == null ? '' : ' • ${b.firstPublishYear}';
-            return ListTile(
-              title: Text(b.title),
-              subtitle: Text('${b.authorLine}$year'),
-              trailing: IconButton(
-                key: Key('add_${b.title}'),
-                tooltip: 'Adicionar à lista',
-                icon: Icon(added ? Icons.check : Icons.playlist_add),
-                onPressed: added || widget.offline ? null : () => _add(b),
-              ),
-            );
-          },
-        ),
+        key: const Key('search_results'),
+        itemCount: data.length,
+        itemBuilder: (context, i) {
+          final b = data[i];
+          final added = _added.contains(b.title);
+          final year = b.firstPublishYear == null
+              ? ''
+              : ' • ${b.firstPublishYear}';
+          return ListTile(
+            title: Text(b.title),
+            subtitle: Text('${b.authorLine}$year'),
+            trailing: IconButton(
+              key: Key('add_${b.title}'),
+              tooltip: 'Adicionar à lista',
+              icon: Icon(added ? Icons.check : Icons.playlist_add),
+              onPressed: added || widget.offline ? null : () => _add(b),
+            ),
+          );
+        },
+      ),
     };
   }
 }

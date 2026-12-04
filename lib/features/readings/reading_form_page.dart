@@ -45,7 +45,8 @@ class _ReadingFormPageState extends State<ReadingFormPage> {
   late final _author = TextEditingController(text: widget.initial?.author);
   late final _isbn = TextEditingController(text: widget.initial?.isbn);
   final _isbnFocus = FocusNode();
-  late ReadingStatus _status = widget.initial?.status ?? ReadingStatus.wantToRead;
+  late ReadingStatus _status =
+      widget.initial?.status ?? ReadingStatus.wantToRead;
 
   @override
   void dispose() {
@@ -76,12 +77,14 @@ class _ReadingFormPageState extends State<ReadingFormPage> {
 
   void _save() {
     if (!_formKey.currentState!.validate()) return;
-    Navigator.of(context).pop(ReadingFormResult(
-      title: _title.text.trim(),
-      author: _author.text.trim(),
-      isbn: _isbn.text.trim().isEmpty ? null : _isbn.text.trim(),
-      status: _status,
-    ));
+    Navigator.of(context).pop(
+      ReadingFormResult(
+        title: _title.text.trim(),
+        author: _author.text.trim(),
+        isbn: _isbn.text.trim().isEmpty ? null : _isbn.text.trim(),
+        status: _status,
+      ),
+    );
   }
 
   @override
@@ -98,15 +101,22 @@ class _ReadingFormPageState extends State<ReadingFormPage> {
               key: const Key('form_title'),
               controller: _title,
               textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(labelText: 'Título', border: OutlineInputBorder()),
-              validator: (v) => (v == null || v.trim().isEmpty) ? 'Informe o título' : null,
+              decoration: const InputDecoration(
+                labelText: 'Título',
+                border: OutlineInputBorder(),
+              ),
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty) ? 'Informe o título' : null,
             ),
             const SizedBox(height: 12),
             TextFormField(
               key: const Key('form_author'),
               controller: _author,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(labelText: 'Autor', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                labelText: 'Autor',
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 12),
             Row(
@@ -119,7 +129,9 @@ class _ReadingFormPageState extends State<ReadingFormPage> {
                     focusNode: _isbnFocus,
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
-                        labelText: 'ISBN (opcional)', border: OutlineInputBorder()),
+                      labelText: 'ISBN (opcional)',
+                      border: OutlineInputBorder(),
+                    ),
                     validator: (v) {
                       final value = v?.trim() ?? '';
                       if (value.isEmpty) return null;
@@ -143,7 +155,10 @@ class _ReadingFormPageState extends State<ReadingFormPage> {
             DropdownButtonFormField<ReadingStatus>(
               key: const Key('form_status'),
               initialValue: _status,
-              decoration: const InputDecoration(labelText: 'Situação', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                labelText: 'Situação',
+                border: OutlineInputBorder(),
+              ),
               items: [
                 for (final s in ReadingStatus.values)
                   DropdownMenuItem(value: s, child: Text(s.label)),

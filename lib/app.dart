@@ -32,7 +32,10 @@ class _MinhasLeiturasAppState extends State<MinhasLeiturasApp> {
     return MaterialApp(
       title: 'Minhas Leituras',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF00695C), useMaterial3: true),
+      theme: ThemeData(
+        colorSchemeSeed: const Color(0xFF00695C),
+        useMaterial3: true,
+      ),
       locale: const Locale('pt', 'BR'),
       supportedLocales: const [Locale('pt', 'BR')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -42,14 +45,14 @@ class _MinhasLeiturasAppState extends State<MinhasLeiturasApp> {
           // Proteção de rota: a lista só existe com sessão autenticada.
           return switch (_session.status) {
             SessionStatus.unknown => const Scaffold(
-                body: Center(child: CircularProgressIndicator()),
-              ),
+              body: Center(child: CircularProgressIndicator()),
+            ),
             SessionStatus.unauthenticated => LoginPage(session: _session),
             SessionStatus.authenticated => ReadingsPage(
-                key: ValueKey(_session.user!.uid),
-                session: _session,
-                deps: widget.deps,
-              ),
+              key: ValueKey(_session.user!.uid),
+              session: _session,
+              deps: widget.deps,
+            ),
           };
         },
       ),

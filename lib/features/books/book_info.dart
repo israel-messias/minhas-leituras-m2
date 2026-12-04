@@ -14,7 +14,8 @@ class BookInfo {
   final String? isbn;
   final int? coverId;
 
-  String get authorLine => authors.isEmpty ? 'Autor desconhecido' : authors.join(', ');
+  String get authorLine =>
+      authors.isEmpty ? 'Autor desconhecido' : authors.join(', ');
 
   /// Converte um item de `docs` da Open Library. Lança [FormatException]
   /// quando o título obrigatório está ausente ou tem tipo inválido.
@@ -24,12 +25,17 @@ class BookInfo {
       throw const FormatException('Documento sem título');
     }
     final rawAuthors = doc['author_name'];
-    final authors = rawAuthors is List ? rawAuthors.whereType<String>().toList() : <String>[];
+    final authors = rawAuthors is List
+        ? rawAuthors.whereType<String>().toList()
+        : <String>[];
     final rawIsbn = doc['isbn'];
     String? isbn;
     if (rawIsbn is List) {
       final values = rawIsbn.whereType<String>().toList();
-      isbn = values.firstWhere((v) => v.length == 13, orElse: () => values.isEmpty ? '' : values.first);
+      isbn = values.firstWhere(
+        (v) => v.length == 13,
+        orElse: () => values.isEmpty ? '' : values.first,
+      );
       if (isbn.isEmpty) isbn = null;
     }
     final year = doc['first_publish_year'];

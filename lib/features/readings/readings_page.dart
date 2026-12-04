@@ -58,11 +58,21 @@ class _ReadingsPageState extends State<ReadingsPage> {
     if (result == null) return;
     if (initial == null) {
       final error = await _vm.add(
-          title: result.title, author: result.author, isbn: result.isbn, status: result.status);
+        title: result.title,
+        author: result.author,
+        isbn: result.isbn,
+        status: result.status,
+      );
       _show(error, 'Leitura adicionada');
     } else {
-      final error = await _vm.edit(initial.copyWith(
-          title: result.title, author: result.author, isbn: result.isbn, status: result.status));
+      final error = await _vm.edit(
+        initial.copyWith(
+          title: result.title,
+          author: result.author,
+          isbn: result.isbn,
+          status: result.status,
+        ),
+      );
       _show(error, 'Leitura atualizada');
     }
   }
@@ -90,11 +100,15 @@ class _ReadingsPageState extends State<ReadingsPage> {
         title: const Text('Excluir leitura?'),
         content: Text('"${r.title}" será removida da sua lista.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancelar')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
+          ),
           FilledButton(
-              key: const Key('confirm_delete'),
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Excluir')),
+            key: const Key('confirm_delete'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Excluir'),
+          ),
         ],
       ),
     );
@@ -154,62 +168,66 @@ class _ReadingsPageState extends State<ReadingsPage> {
   Widget _body() {
     return switch (_vm.state) {
       LoadingState() => const Center(
-          key: Key('readings_loading'), child: CircularProgressIndicator()),
+        key: Key('readings_loading'),
+        child: CircularProgressIndicator(),
+      ),
       ErrorState(:final message) => _Message(
-          key: const Key('readings_error'),
-          icon: Icons.cloud_off,
-          text: message,
-          action: FilledButton.icon(
-            key: const Key('retry'),
-            onPressed: _vm.load,
-            icon: const Icon(Icons.refresh),
-            label: const Text('Tentar novamente'),
-          ),
+        key: const Key('readings_error'),
+        icon: Icons.cloud_off,
+        text: message,
+        action: FilledButton.icon(
+          key: const Key('retry'),
+          onPressed: _vm.load,
+          icon: const Icon(Icons.refresh),
+          label: const Text('Tentar novamente'),
         ),
+      ),
       EmptyState() => RefreshIndicator(
-          onRefresh: _vm.load,
-          child: ListView(children: const [
+        onRefresh: _vm.load,
+        child: ListView(
+          children: const [
             SizedBox(height: 120),
             _Message(
               key: Key('readings_empty'),
               icon: Icons.auto_stories_outlined,
               text: 'Sua lista está vazia.\nBusque um livro ou toque em Adicionar.',
             ),
-          ]),
+          ],
         ),
+      ),
       SuccessState(:final data) => RefreshIndicator(
-          onRefresh: _vm.load,
-          child: ListView.separated(
-            key: const Key('readings_list'),
-            padding: const EdgeInsets.only(bottom: 96),
-            itemCount: data.length,
-            separatorBuilder: (_, _) => const Divider(height: 1),
-            itemBuilder: (context, i) {
-              final r = data[i];
-              return ListTile(
-                key: Key('reading_${r.title}'),
-                leading: CircleAvatar(child: Icon(_iconFor(r.status))),
-                title: Text(r.title),
-                subtitle: Text('${r.author} • ${r.status.label}'),
-                onTap: _vm.isOffline ? null : () => _openForm(r),
-                trailing: IconButton(
-                  key: Key('delete_${r.title}'),
-                  tooltip: 'Excluir',
-                  icon: const Icon(Icons.delete_outline),
-                  onPressed: _vm.isOffline ? null : () => _confirmDelete(r),
-                ),
-              );
-            },
-          ),
+        onRefresh: _vm.load,
+        child: ListView.separated(
+          key: const Key('readings_list'),
+          padding: const EdgeInsets.only(bottom: 96),
+          itemCount: data.length,
+          separatorBuilder: (_, _) => const Divider(height: 1),
+          itemBuilder: (context, i) {
+            final r = data[i];
+            return ListTile(
+              key: Key('reading_${r.title}'),
+              leading: CircleAvatar(child: Icon(_iconFor(r.status))),
+              title: Text(r.title),
+              subtitle: Text('${r.author} • ${r.status.label}'),
+              onTap: _vm.isOffline ? null : () => _openForm(r),
+              trailing: IconButton(
+                key: Key('delete_${r.title}'),
+                tooltip: 'Excluir',
+                icon: const Icon(Icons.delete_outline),
+                onPressed: _vm.isOffline ? null : () => _confirmDelete(r),
+              ),
+            );
+          },
         ),
+      ),
     };
   }
 
   static IconData _iconFor(ReadingStatus s) => switch (s) {
-        ReadingStatus.wantToRead => Icons.bookmark_border,
-        ReadingStatus.reading => Icons.chrome_reader_mode_outlined,
-        ReadingStatus.finished => Icons.check_circle_outline,
-      };
+    ReadingStatus.wantToRead => Icons.bookmark_border,
+    ReadingStatus.reading => Icons.chrome_reader_mode_outlined,
+    ReadingStatus.finished => Icons.check_circle_outline,
+  };
 }
 
 class _OfflineBanner extends StatelessWidget {
@@ -246,7 +264,12 @@ class _OfflineBanner extends StatelessWidget {
 }
 
 class _Message extends StatelessWidget {
-  const _Message({super.key, required this.icon, required this.text, this.action});
+  const _Message({
+    super.key,
+    required this.icon,
+    required this.text,
+    this.action,
+  });
 
   final IconData icon;
   final String text;
@@ -262,7 +285,11 @@ class _Message extends StatelessWidget {
           children: [
             Icon(icon, size: 56, color: Theme.of(context).colorScheme.outline),
             const SizedBox(height: 12),
-            Text(text, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             if (action != null) ...[const SizedBox(height: 16), action!],
           ],
         ),

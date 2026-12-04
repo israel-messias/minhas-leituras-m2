@@ -30,7 +30,10 @@ class FakeAuthService implements AuthService {
   @override
   Future<void> signIn(String email, String password) async {
     if (password != this.password) {
-      throw const AppFailure('E-mail ou senha incorretos.', kind: FailureKind.auth);
+      throw const AppFailure(
+        'E-mail ou senha incorretos.',
+        kind: FailureKind.auth,
+      );
     }
     _user = AppUser(uid: 'uid-${email.hashCode}', email: email);
     _controller.add(_user);
@@ -112,8 +115,10 @@ class FakeCameraGateway implements CameraPermissionGateway {
   Future<void> openSettings() async => settingsOpened++;
 }
 
-Future<ReadingsRepository> buildRepository(FakeRemoteSource remote,
-    {Map<String, Object> prefs = const {}}) async {
+Future<ReadingsRepository> buildRepository(
+  FakeRemoteSource remote, {
+  Map<String, Object> prefs = const {},
+}) async {
   SharedPreferences.setMockInitialValues(prefs);
   final p = await SharedPreferences.getInstance();
   return ReadingsRepository(

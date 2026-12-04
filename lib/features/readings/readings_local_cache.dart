@@ -43,7 +43,10 @@ class ReadingsLocalCache {
           .cast<Map<String, dynamic>>()
           .map((m) => Reading.fromMap(m['id'] as String, m))
           .toList();
-      return CachedReadings(items, DateTime.fromMillisecondsSinceEpoch(map['savedAtMs'] as int));
+      return CachedReadings(
+        items,
+        DateTime.fromMillisecondsSinceEpoch(map['savedAtMs'] as int),
+      );
     } catch (_) {
       return null; // cache corrompido é ignorado
     }

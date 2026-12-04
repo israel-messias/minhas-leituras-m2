@@ -12,18 +12,23 @@ void main() {
 
   setUp(() => remote = FakeRemoteSource());
 
-  Future<ReadingsViewModel> build() async =>
-      ReadingsViewModel(uid: 'userA', repository: await buildRepository(remote));
+  Future<ReadingsViewModel> build() async => ReadingsViewModel(
+    uid: 'userA',
+    repository: await buildRepository(remote),
+  );
 
-  test('load publica Loading e termina em Empty quando não há leituras', () async {
-    final vm = await build();
-    final states = <Type>[];
-    vm.addListener(() => states.add(vm.state.runtimeType));
-    await vm.load();
-    expect(states.first, LoadingState<List<Reading>>);
-    expect(vm.state, isA<EmptyState<List<Reading>>>());
-    expect(vm.isOffline, isFalse);
-  });
+  test(
+    'load publica Loading e termina em Empty quando não há leituras',
+    () async {
+      final vm = await build();
+      final states = <Type>[];
+      vm.addListener(() => states.add(vm.state.runtimeType));
+      await vm.load();
+      expect(states.first, LoadingState<List<Reading>>);
+      expect(vm.state, isA<EmptyState<List<Reading>>>());
+      expect(vm.isOffline, isFalse);
+    },
+  );
 
   test('erro sem cache vira Error e retry termina em Success', () async {
     final vm = await build();
@@ -62,7 +67,10 @@ void main() {
     final r = (vm.state as SuccessState<List<Reading>>).data.single;
 
     expect(await vm.edit(r.copyWith(status: ReadingStatus.finished)), isNull);
-    expect((vm.state as SuccessState<List<Reading>>).data.single.status, ReadingStatus.finished);
+    expect(
+      (vm.state as SuccessState<List<Reading>>).data.single.status,
+      ReadingStatus.finished,
+    );
 
     expect(await vm.remove(r.id), isNull);
     expect(vm.state, isA<EmptyState<List<Reading>>>());
@@ -70,7 +78,10 @@ void main() {
 
   test('leituras de outro usuário não aparecem na lista', () async {
     final vm = await build();
-    final other = ReadingsViewModel(uid: 'userB', repository: await buildRepository(remote));
+    final other = ReadingsViewModel(
+      uid: 'userB',
+      repository: await buildRepository(remote),
+    );
     await other.add(title: 'Livro do B', author: 'B');
     await vm.load();
     expect(vm.state, isA<EmptyState<List<Reading>>>());

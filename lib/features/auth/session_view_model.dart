@@ -11,10 +11,12 @@ enum SessionStatus { unknown, authenticated, unauthenticated }
 /// login, cadastro e logout.
 class SessionViewModel extends ChangeNotifier {
   SessionViewModel(this._auth, {Future<void> Function(String uid)? onSignedOut})
-      : _onSignedOut = onSignedOut {
+    : _onSignedOut = onSignedOut {
     _sub = _auth.authStateChanges().listen((user) {
       _user = user;
-      _status = user == null ? SessionStatus.unauthenticated : SessionStatus.authenticated;
+      _status = user == null
+          ? SessionStatus.unauthenticated
+          : SessionStatus.authenticated;
       notifyListeners();
     });
   }
@@ -33,9 +35,11 @@ class SessionViewModel extends ChangeNotifier {
   bool get busy => _busy;
   String? get error => _error;
 
-  Future<void> signIn(String email, String password) => _run(() => _auth.signIn(email, password));
+  Future<void> signIn(String email, String password) =>
+      _run(() => _auth.signIn(email, password));
 
-  Future<void> signUp(String email, String password) => _run(() => _auth.signUp(email, password));
+  Future<void> signUp(String email, String password) =>
+      _run(() => _auth.signUp(email, password));
 
   Future<void> signOut() async {
     final uid = _user?.uid;

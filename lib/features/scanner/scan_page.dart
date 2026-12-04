@@ -21,7 +21,11 @@ class ManualEntry extends ScanOutcome {
 /// Leitura de ISBN pela câmera, com alternativa quando o acesso é negado
 /// ou a câmera não está disponível.
 class ScanPage extends StatefulWidget {
-  const ScanPage({super.key, required this.viewModel, required this.scannerView});
+  const ScanPage({
+    super.key,
+    required this.viewModel,
+    required this.scannerView,
+  });
 
   final ScannerViewModel viewModel;
   final ScannerViewBuilder scannerView;
@@ -65,41 +69,43 @@ class _ScanPageState extends State<ScanPage> with WidgetsBindingObserver {
         builder: (context, _) {
           final vm = widget.viewModel;
           return switch (vm.phase) {
-            ScannerPhase.requesting => const Center(child: CircularProgressIndicator()),
+            ScannerPhase.requesting => const Center(
+              child: CircularProgressIndicator(),
+            ),
             ScannerPhase.scanning => Stack(
-                children: [
-                  Positioned.fill(
-                    child: widget.scannerView(
-                      context,
-                      (code) => Navigator.of(context).pop(ScannedIsbn(code)),
-                    ),
+              children: [
+                Positioned.fill(
+                  child: widget.scannerView(
+                    context,
+                    (code) => Navigator.of(context).pop(ScannedIsbn(code)),
                   ),
-                  const Positioned(
-                    left: 16,
-                    right: 16,
-                    bottom: 24,
-                    child: Card(
-                      child: Padding(
-                        padding: EdgeInsets.all(12),
-                        child: Text(
-                          'Aponte para o código de barras do livro. '
-                          'As imagens não são gravadas; só o número do ISBN é usado.',
-                          textAlign: TextAlign.center,
-                        ),
+                ),
+                const Positioned(
+                  left: 16,
+                  right: 16,
+                  bottom: 24,
+                  child: Card(
+                    child: Padding(
+                      padding: EdgeInsets.all(12),
+                      child: Text(
+                        'Aponte para o código de barras do livro. '
+                        'As imagens não são gravadas; só o número do ISBN é usado.',
+                        textAlign: TextAlign.center,
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
+            ),
             _ => _Fallback(
-                phase: vm.phase,
-                onManual: () => Navigator.of(context).pop(const ManualEntry()),
-                onRetry: vm.requestAccess,
-                onSettings: () {
-                  _waitingSettings = true;
-                  vm.openSettings();
-                },
-              ),
+              phase: vm.phase,
+              onManual: () => Navigator.of(context).pop(const ManualEntry()),
+              onRetry: vm.requestAccess,
+              onSettings: () {
+                _waitingSettings = true;
+                vm.openSettings();
+              },
+            ),
           };
         },
       ),
@@ -123,9 +129,9 @@ class _Fallback extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = switch (phase) {
-      ScannerPhase.permanentlyDenied =>
-        'O acesso à câmera foi bloqueado. Você pode liberar nas Configurações ou digitar o ISBN.',
-      ScannerPhase.unavailable => 'A câmera não está disponível neste aparelho. Digite o ISBN.',
+      ScannerPhase.permanentlyDenied => 'O acesso à câmera foi bloqueado. Você pode liberar nas Configurações ou digitar o ISBN.',
+      ScannerPhase.unavailable =>
+        'A câmera não está disponível neste aparelho. Digite o ISBN.',
       _ => 'Sem acesso à câmera, não é possível ler o código de barras. Digite o ISBN.',
     };
     return Center(
@@ -135,10 +141,17 @@ class _Fallback extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.no_photography_outlined,
-                size: 64, color: Theme.of(context).colorScheme.outline),
+            Icon(
+              Icons.no_photography_outlined,
+              size: 64,
+              color: Theme.of(context).colorScheme.outline,
+            ),
             const SizedBox(height: 16),
-            Text(text, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 24),
             FilledButton.icon(
               key: const Key('scan_manual'),

@@ -44,19 +44,31 @@ class OpenLibraryService {
   Future<List<BookInfo>> _get(Uri uri) async {
     final http.Response response;
     try {
-      response = await _client.get(uri, headers: {'Accept': 'application/json'}).timeout(timeout);
+      response = await _client
+          .get(uri, headers: {'Accept': 'application/json'})
+          .timeout(timeout);
     } on TimeoutException {
-      throw const AppFailure('A Open Library demorou para responder. Tente novamente.',
-          kind: FailureKind.timeout);
+      throw const AppFailure(
+        'A Open Library demorou para responder. Tente novamente.',
+        kind: FailureKind.timeout,
+      );
     } on http.ClientException {
-      throw const AppFailure('Sem conexão com a Open Library.', kind: FailureKind.network);
+      throw const AppFailure(
+        'Sem conexão com a Open Library.',
+        kind: FailureKind.network,
+      );
     } catch (_) {
-      throw const AppFailure('Sem conexão com a Open Library.', kind: FailureKind.network);
+      throw const AppFailure(
+        'Sem conexão com a Open Library.',
+        kind: FailureKind.network,
+      );
     }
 
     if (response.statusCode != 200) {
-      throw AppFailure('Busca indisponível no momento (HTTP ${response.statusCode}).',
-          kind: FailureKind.server);
+      throw AppFailure(
+        'Busca indisponível no momento (HTTP ${response.statusCode}).',
+        kind: FailureKind.server,
+      );
     }
 
     try {
@@ -75,7 +87,10 @@ class OpenLibraryService {
       }
       return books;
     } on FormatException {
-      throw const AppFailure('Resposta inválida da Open Library.', kind: FailureKind.invalidData);
+      throw const AppFailure(
+        'Resposta inválida da Open Library.',
+        kind: FailureKind.invalidData,
+      );
     }
   }
 }

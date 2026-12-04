@@ -13,7 +13,11 @@ class LoadingState<T> extends ViewState<T> {
 
 /// Dados disponíveis. [origin] informa se vieram do servidor ou do cache.
 class SuccessState<T> extends ViewState<T> {
-  const SuccessState(this.data, {this.origin = DataOrigin.remote, this.savedAt});
+  const SuccessState(
+    this.data, {
+    this.origin = DataOrigin.remote,
+    this.savedAt,
+  });
 
   final T data;
   final DataOrigin origin;

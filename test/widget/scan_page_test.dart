@@ -11,32 +11,40 @@ void main() {
 
   Future<void> open(WidgetTester tester, FakeCameraGateway gateway) async {
     outcomes.clear();
-    await tester.pumpWidget(MaterialApp(
-      home: Builder(
-        builder: (context) => Scaffold(
-          body: TextButton(
-            onPressed: () async {
-              outcomes.add(await Navigator.of(context).push<ScanOutcome>(MaterialPageRoute(
-                builder: (_) => ScanPage(
-                  viewModel: ScannerViewModel(gateway),
-                  scannerView: (context, onCode) => TextButton(
-                    key: const Key('fake_camera'),
-                    onPressed: () => onCode('9788535914849'),
-                    child: const Text('câmera'),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () async {
+                outcomes.add(
+                  await Navigator.of(context).push<ScanOutcome>(
+                    MaterialPageRoute(
+                      builder: (_) => ScanPage(
+                        viewModel: ScannerViewModel(gateway),
+                        scannerView: (context, onCode) => TextButton(
+                          key: const Key('fake_camera'),
+                          onPressed: () => onCode('9788535914849'),
+                          child: const Text('câmera'),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              )));
-            },
-            child: const Text('abrir'),
+                );
+              },
+              child: const Text('abrir'),
+            ),
           ),
         ),
       ),
-    ));
+    );
     await tester.tap(find.text('abrir'));
     await tester.pumpAndSettle();
   }
 
-  testWidgets('permissão negada oferece digitar ISBN e devolve ManualEntry', (tester) async {
+  testWidgets('permissão negada oferece digitar ISBN e devolve ManualEntry', (
+    tester,
+  ) async {
     await open(tester, FakeCameraGateway(CameraAccess.denied));
 
     expect(find.byKey(const Key('scan_fallback')), findsOneWidget);
@@ -49,7 +57,9 @@ void main() {
     expect(outcomes.single, isA<ManualEntry>());
   });
 
-  testWidgets('permissão bloqueada mostra atalho para Configurações', (tester) async {
+  testWidgets('permissão bloqueada mostra atalho para Configurações', (
+    tester,
+  ) async {
     final gateway = FakeCameraGateway(CameraAccess.permanentlyDenied);
     await open(tester, gateway);
 
@@ -58,7 +68,9 @@ void main() {
     expect(gateway.settingsOpened, 1);
   });
 
-  testWidgets('permissão concedida mostra a câmera e devolve o ISBN lido', (tester) async {
+  testWidgets('permissão concedida mostra a câmera e devolve o ISBN lido', (
+    tester,
+  ) async {
     await open(tester, FakeCameraGateway(CameraAccess.granted));
 
     expect(find.byKey(const Key('fake_camera')), findsOneWidget);

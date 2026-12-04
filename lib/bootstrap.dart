@@ -17,8 +17,10 @@ import 'firebase_options.dart';
 /// Ativado com `--dart-define=USE_FIREBASE_EMULATOR=true` (testes de
 /// integração). O release usa o projeto Firebase real.
 const useFirebaseEmulator = bool.fromEnvironment('USE_FIREBASE_EMULATOR');
-const firebaseEmulatorHost =
-    String.fromEnvironment('FIREBASE_EMULATOR_HOST', defaultValue: '10.0.2.2');
+const firebaseEmulatorHost = String.fromEnvironment(
+  'FIREBASE_EMULATOR_HOST',
+  defaultValue: '10.0.2.2',
+);
 
 bool _firebaseReady = false;
 
@@ -26,7 +28,9 @@ Future<void> initFirebase() async {
   if (_firebaseReady) return;
   await Firebase.initializeApp(options: DefaultFirebaseOptions.android);
   // O cache offline é responsabilidade do app (ReadingsLocalCache).
-  FirebaseFirestore.instance.settings = const Settings(persistenceEnabled: false);
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: false,
+  );
   if (useFirebaseEmulator) {
     FirebaseFirestore.instance.useFirestoreEmulator(firebaseEmulatorHost, 8080);
     await FirebaseAuth.instance.useAuthEmulator(firebaseEmulatorHost, 9099);
@@ -45,11 +49,16 @@ Future<AppDependencies> buildDependencies({
 }) async {
   await initFirebase();
   final prefs = await SharedPreferences.getInstance();
-  final ReadingsRemoteSource firestore = FirestoreReadingsSource(FirebaseFirestore.instance);
+  final ReadingsRemoteSource firestore = FirestoreReadingsSource(
+    FirebaseFirestore.instance,
+  );
   final remote = wrapRemote == null ? firestore : wrapRemote(firestore);
   return AppDependencies(
     auth: FirebaseAuthService(FirebaseAuth.instance),
-    readings: ReadingsRepository(remote: remote, cache: ReadingsLocalCache(prefs)),
+    readings: ReadingsRepository(
+      remote: remote,
+      cache: ReadingsLocalCache(prefs),
+    ),
     books: OpenLibraryService(client: httpClient),
     cameraPermission: cameraPermission ?? PermissionHandlerGateway(),
     scannerView: scannerView ?? buildMobileScannerView,

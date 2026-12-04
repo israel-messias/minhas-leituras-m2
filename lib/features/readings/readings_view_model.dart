@@ -11,7 +11,7 @@ import 'readings_repository.dart';
 /// Quando a origem é o cache, a lista fica em modo somente leitura.
 class ReadingsViewModel extends ChangeNotifier {
   ReadingsViewModel({required this.uid, required ReadingsRepository repository})
-      : _repository = repository;
+    : _repository = repository;
 
   final String uid;
   final ReadingsRepository _repository;
@@ -24,16 +24,16 @@ class ReadingsViewModel extends ChangeNotifier {
 
   /// Verdadeiro quando os dados exibidos vieram do cache local.
   bool get isOffline => switch (_state) {
-        SuccessState(:final origin) => origin == DataOrigin.cache,
-        EmptyState(:final origin) => origin == DataOrigin.cache,
-        _ => false,
-      };
+    SuccessState(:final origin) => origin == DataOrigin.cache,
+    EmptyState(:final origin) => origin == DataOrigin.cache,
+    _ => false,
+  };
 
   DateTime? get cacheSavedAt => switch (_state) {
-        SuccessState(:final savedAt) => savedAt,
-        EmptyState(:final savedAt) => savedAt,
-        _ => null,
-      };
+    SuccessState(:final savedAt) => savedAt,
+    EmptyState(:final savedAt) => savedAt,
+    _ => null,
+  };
 
   Future<void> load() async {
     _state = const LoadingState();
@@ -42,7 +42,11 @@ class ReadingsViewModel extends ChangeNotifier {
       final result = await _repository.fetch(uid);
       _state = result.items.isEmpty
           ? EmptyState(origin: result.origin, savedAt: result.savedAt)
-          : SuccessState(result.items, origin: result.origin, savedAt: result.savedAt);
+          : SuccessState(
+              result.items,
+              origin: result.origin,
+              savedAt: result.savedAt,
+            );
     } on AppFailure catch (f) {
       _state = ErrorState(f.message);
     }
@@ -68,7 +72,8 @@ class ReadingsViewModel extends ChangeNotifier {
     return _write(() => _repository.create(draft));
   }
 
-  Future<String?> edit(Reading reading) => _write(() => _repository.update(reading));
+  Future<String?> edit(Reading reading) =>
+      _write(() => _repository.update(reading));
 
   Future<String?> remove(String id) => _write(() => _repository.delete(id));
 

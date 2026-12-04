@@ -2,7 +2,13 @@ import 'package:flutter/foundation.dart';
 
 import 'camera_permission_gateway.dart';
 
-enum ScannerPhase { requesting, scanning, denied, permanentlyDenied, unavailable }
+enum ScannerPhase {
+  requesting,
+  scanning,
+  denied,
+  permanentlyDenied,
+  unavailable,
+}
 
 /// ViewModel da leitura de ISBN pela câmera.
 class ScannerViewModel extends ChangeNotifier {

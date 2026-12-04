@@ -8,7 +8,8 @@ import 'package:minhas_leituras/core/failures.dart';
 import 'package:minhas_leituras/features/books/open_library_service.dart';
 
 void main() {
-  OpenLibraryService serviceWith(MockClientHandler handler) => OpenLibraryService(
+  OpenLibraryService serviceWith(MockClientHandler handler) =>
+      OpenLibraryService(
         client: MockClient(handler),
         timeout: const Duration(milliseconds: 200),
       );
@@ -27,7 +28,9 @@ void main() {
               'isbn': ['8572326972', '9788572326972'],
               'cover_i': 123,
             },
-            {'author_name': ['Sem título']},
+            {
+              'author_name': ['Sem título'],
+            },
           ],
         }),
         200,
@@ -46,30 +49,52 @@ void main() {
   });
 
   test('HTTP 503 vira AppFailure do tipo server', () async {
-    final service = serviceWith((_) async => http.Response('indisponível', 503));
+    final service = serviceWith(
+      (_) async => http.Response('indisponível', 503),
+    );
     await expectLater(
       service.search('qualquer'),
-      throwsA(isA<AppFailure>()
-          .having((f) => f.kind, 'kind', FailureKind.server)
-          .having((f) => f.message, 'message', contains('503'))),
+      throwsA(
+        isA<AppFailure>()
+            .having((f) => f.kind, 'kind', FailureKind.server)
+            .having((f) => f.message, 'message', contains('503')),
+      ),
     );
   });
 
   test('JSON inválido vira AppFailure invalidData', () async {
     final service = serviceWith((_) async => http.Response('<html>', 200));
-    await expectLater(service.search('abc'),
-        throwsA(isA<AppFailure>().having((f) => f.kind, 'kind', FailureKind.invalidData)));
+    await expectLater(
+      service.search('abc'),
+      throwsA(
+        isA<AppFailure>().having(
+          (f) => f.kind,
+          'kind',
+          FailureKind.invalidData,
+        ),
+      ),
+    );
   });
 
   test('timeout vira AppFailure timeout', () async {
     final service = serviceWith((_) => Completer<http.Response>().future);
-    await expectLater(service.search('abc'),
-        throwsA(isA<AppFailure>().having((f) => f.kind, 'kind', FailureKind.timeout)));
+    await expectLater(
+      service.search('abc'),
+      throwsA(
+        isA<AppFailure>().having((f) => f.kind, 'kind', FailureKind.timeout),
+      ),
+    );
   });
 
   test('falha de rede vira AppFailure network', () async {
-    final service = serviceWith((_) async => throw http.ClientException('offline'));
-    await expectLater(service.search('abc'),
-        throwsA(isA<AppFailure>().having((f) => f.kind, 'kind', FailureKind.network)));
+    final service = serviceWith(
+      (_) async => throw http.ClientException('offline'),
+    );
+    await expectLater(
+      service.search('abc'),
+      throwsA(
+        isA<AppFailure>().having((f) => f.kind, 'kind', FailureKind.network),
+      ),
+    );
   });
 }

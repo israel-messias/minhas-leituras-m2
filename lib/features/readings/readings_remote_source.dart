@@ -19,15 +19,21 @@ class FirestoreReadingsSource implements ReadingsRemoteSource {
 
   final FirebaseFirestore _db;
 
-  CollectionReference<Map<String, dynamic>> get _col => _db.collection('readings');
+  CollectionReference<Map<String, dynamic>> get _col =>
+      _db.collection('readings');
 
   @override
   Future<List<Reading>> fetchAll(String uid) async {
     final snap = await _col
         .where('ownerId', isEqualTo: uid)
         .get(const GetOptions(source: Source.server));
-    final items = snap.docs.map((d) => Reading.fromMap(d.id, d.data())).toList();
-    items.sort((a, b) => (b.updatedAt ?? DateTime(0)).compareTo(a.updatedAt ?? DateTime(0)));
+    final items = snap.docs
+        .map((d) => Reading.fromMap(d.id, d.data()))
+        .toList();
+    items.sort(
+      (a, b) =>
+          (b.updatedAt ?? DateTime(0)).compareTo(a.updatedAt ?? DateTime(0)),
+    );
     return items;
   }
 
@@ -50,7 +56,8 @@ class FirestoreReadingsSource implements ReadingsRemoteSource {
 
   @override
   Future<void> update(Reading reading) async {
-    final data = reading.toMap()..['updatedAtMs'] = DateTime.now().millisecondsSinceEpoch;
+    final data = reading.toMap()
+      ..['updatedAtMs'] = DateTime.now().millisecondsSinceEpoch;
     await _col.doc(reading.id).update(data);
   }
 

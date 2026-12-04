@@ -15,13 +15,13 @@ import 'package:minhas_leituras/features/scanner/scanner_view_model.dart';
 import '../support/fakes.dart';
 
 http.Response _docs(String title) => http.Response(
-      jsonEncode({
-        'docs': [
-          {'title': title}
-        ]
-      }),
-      200,
-    );
+  jsonEncode({
+    'docs': [
+      {'title': title},
+    ],
+  }),
+  200,
+);
 
 void main() {
   group('SearchViewModel', () {
@@ -50,9 +50,13 @@ void main() {
 
     test('erro e retry voltam ao sucesso', () async {
       var fail = true;
-      final vm = SearchViewModel(OpenLibraryService(
-        client: MockClient((_) async => fail ? http.Response('', 500) : _docs('Iracema')),
-      ));
+      final vm = SearchViewModel(
+        OpenLibraryService(
+          client: MockClient(
+            (_) async => fail ? http.Response('', 500) : _docs('Iracema'),
+          ),
+        ),
+      );
       await vm.search('iracema');
       expect(vm.state, isA<ErrorState<List<BookInfo>>>());
       fail = false;
@@ -62,12 +66,14 @@ void main() {
 
     test('consulta curta é rejeitada sem chamar a rede', () async {
       var calls = 0;
-      final vm = SearchViewModel(OpenLibraryService(
-        client: MockClient((_) async {
-          calls++;
-          return _docs('x');
-        }),
-      ));
+      final vm = SearchViewModel(
+        OpenLibraryService(
+          client: MockClient((_) async {
+            calls++;
+            return _docs('x');
+          }),
+        ),
+      );
       await vm.search(' a ');
       expect(vm.state, isA<ErrorState<List<BookInfo>>>());
       expect(calls, 0);
@@ -93,7 +99,10 @@ void main() {
     test('logout limpa dados locais do usuário antes de sair', () async {
       final auth = FakeAuthService();
       final cleared = <String>[];
-      final vm = SessionViewModel(auth, onSignedOut: (uid) async => cleared.add(uid));
+      final vm = SessionViewModel(
+        auth,
+        onSignedOut: (uid) async => cleared.add(uid),
+      );
       await vm.signIn('ana@teste.invalid', 'segredo123');
       await pumpEventQueue();
       final uid = vm.user!.uid;

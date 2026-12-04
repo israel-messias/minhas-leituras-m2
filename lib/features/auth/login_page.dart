@@ -28,7 +28,9 @@ class _LoginPageState extends State<LoginPage> {
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     final s = widget.session;
-    _signUp ? s.signUp(_email.text, _password.text) : s.signIn(_email.text, _password.text);
+    _signUp
+        ? s.signUp(_email.text, _password.text)
+        : s.signIn(_email.text, _password.text);
   }
 
   @override
@@ -50,12 +52,24 @@ class _LoginPageState extends State<LoginPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Icon(Icons.menu_book_rounded, size: 64, color: theme.colorScheme.primary),
+                        Icon(
+                          Icons.menu_book_rounded,
+                          size: 64,
+                          color: theme.colorScheme.primary,
+                        ),
                         const SizedBox(height: 12),
-                        Text('Minhas Leituras',
-                            textAlign: TextAlign.center, style: theme.textTheme.headlineMedium),
-                        Text(_signUp ? 'Crie sua conta' : 'Entre para ver sua lista',
-                            textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
+                        Text(
+                          'Minhas Leituras',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.headlineMedium,
+                        ),
+                        Text(
+                          _signUp
+                              ? 'Crie sua conta'
+                              : 'Entre para ver sua lista',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyLarge,
+                        ),
                         const SizedBox(height: 24),
                         TextFormField(
                           key: const Key('login_email'),
@@ -63,9 +77,12 @@ class _LoginPageState extends State<LoginPage> {
                           keyboardType: TextInputType.emailAddress,
                           autofillHints: const [AutofillHints.email],
                           decoration: const InputDecoration(
-                              labelText: 'E-mail', border: OutlineInputBorder()),
-                          validator: (v) =>
-                              (v == null || !v.contains('@')) ? 'Informe um e-mail válido' : null,
+                            labelText: 'E-mail',
+                            border: OutlineInputBorder(),
+                          ),
+                          validator: (v) => (v == null || !v.contains('@'))
+                              ? 'Informe um e-mail válido'
+                              : null,
                         ),
                         const SizedBox(height: 12),
                         TextFormField(
@@ -73,16 +90,21 @@ class _LoginPageState extends State<LoginPage> {
                           controller: _password,
                           obscureText: true,
                           decoration: const InputDecoration(
-                              labelText: 'Senha', border: OutlineInputBorder()),
-                          validator: (v) =>
-                              (v == null || v.length < 6) ? 'Mínimo de 6 caracteres' : null,
+                            labelText: 'Senha',
+                            border: OutlineInputBorder(),
+                          ),
+                          validator: (v) => (v == null || v.length < 6)
+                              ? 'Mínimo de 6 caracteres'
+                              : null,
                           onFieldSubmitted: (_) => _submit(),
                         ),
                         if (s.error != null) ...[
                           const SizedBox(height: 12),
-                          Text(s.error!,
-                              key: const Key('login_error'),
-                              style: TextStyle(color: theme.colorScheme.error)),
+                          Text(
+                            s.error!,
+                            key: const Key('login_error'),
+                            style: TextStyle(color: theme.colorScheme.error),
+                          ),
                         ],
                         const SizedBox(height: 20),
                         FilledButton(
@@ -90,7 +112,12 @@ class _LoginPageState extends State<LoginPage> {
                           onPressed: s.busy ? null : _submit,
                           child: s.busy
                               ? const SizedBox(
-                                  height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
                               : Text(_signUp ? 'Criar conta' : 'Entrar'),
                         ),
                         TextButton(
@@ -101,7 +128,9 @@ class _LoginPageState extends State<LoginPage> {
                                   s.clearError();
                                   setState(() => _signUp = !_signUp);
                                 },
-                          child: Text(_signUp ? 'Já tenho conta' : 'Criar uma conta'),
+                          child: Text(
+                            _signUp ? 'Já tenho conta' : 'Criar uma conta',
+                          ),
                         ),
                       ],
                     ),

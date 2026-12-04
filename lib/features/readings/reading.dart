@@ -10,7 +10,10 @@ enum ReadingStatus {
   final String label;
 
   static ReadingStatus fromCode(Object? code) =>
-      ReadingStatus.values.firstWhere((s) => s.code == code, orElse: () => ReadingStatus.wantToRead);
+      ReadingStatus.values.firstWhere(
+        (s) => s.code == code,
+        orElse: () => ReadingStatus.wantToRead,
+      );
 }
 
 /// Documento da coleção `readings` no Firestore, sempre associado ao UID
@@ -34,7 +37,13 @@ class Reading {
   final ReadingStatus status;
   final DateTime? updatedAt;
 
-  Reading copyWith({String? id, String? title, String? author, String? isbn, ReadingStatus? status}) {
+  Reading copyWith({
+    String? id,
+    String? title,
+    String? author,
+    String? isbn,
+    ReadingStatus? status,
+  }) {
     return Reading(
       id: id ?? this.id,
       ownerId: ownerId,
@@ -48,13 +57,13 @@ class Reading {
 
   /// Campos gravados no Firestore e no cache local (sem o id).
   Map<String, Object?> toMap() => {
-        'ownerId': ownerId,
-        'title': title,
-        'author': author,
-        'isbn': isbn,
-        'status': status.code,
-        'updatedAtMs': updatedAt?.millisecondsSinceEpoch,
-      };
+    'ownerId': ownerId,
+    'title': title,
+    'author': author,
+    'isbn': isbn,
+    'status': status.code,
+    'updatedAtMs': updatedAt?.millisecondsSinceEpoch,
+  };
 
   factory Reading.fromMap(String id, Map<String, dynamic> map) {
     final ms = map['updatedAtMs'];

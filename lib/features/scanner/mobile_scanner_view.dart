@@ -10,7 +10,10 @@ typedef ScannerViewBuilder = Widget Function(
 
 /// Adaptador do plugin mobile_scanner, limitado a EAN-13 (ISBN).
 /// Os quadros da câmera são processados no aparelho e não são gravados.
-Widget buildMobileScannerView(BuildContext context, void Function(String code) onCode) {
+Widget buildMobileScannerView(
+  BuildContext context,
+  void Function(String code) onCode,
+) {
   return _IsbnScanner(onCode: onCode);
 }
 
@@ -24,7 +27,9 @@ class _IsbnScanner extends StatefulWidget {
 }
 
 class _IsbnScannerState extends State<_IsbnScanner> {
-  final _controller = MobileScannerController(formats: const [BarcodeFormat.ean13]);
+  final _controller = MobileScannerController(
+    formats: const [BarcodeFormat.ean13],
+  );
   bool _done = false;
 
   @override
