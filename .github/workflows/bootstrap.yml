@@ -1,0 +1,23 @@
+name: Bootstrap Android scaffold
+on: workflow_dispatch
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.6'
+          channel: stable
+      - run: flutter create --org br.edu.unilavras --platforms android --project-name minhas_leituras --android-language kotlin scaffold
+      - run: flutter --version > scaffold/flutter_version.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scaffold
+          path: |
+            scaffold/android
+            scaffold/.metadata
+            scaffold/.gitignore
+            scaffold/analysis_options.yaml
+            scaffold/pubspec.yaml
+            scaffold/flutter_version.txt
+          include-hidden-files: true
