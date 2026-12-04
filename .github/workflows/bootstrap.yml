@@ -9,6 +9,14 @@ jobs:
           flutter-version: '3.47.6'
           channel: stable
       - run: flutter create --org br.edu.unilavras --platforms android --project-name minhas_leituras --android-language kotlin scaffold
+      - working-directory: scaffold
+        run: |
+          flutter pub add firebase_core firebase_auth cloud_firestore http shared_preferences mobile_scanner permission_handler intl
+          flutter pub add --dev 'integration_test:{"sdk":"flutter"}'
+          flutter pub get
+          flutter pub deps --style=compact > deps.txt
+          flutter build apk --debug > build.txt 2>&1 || true
+          tail -40 build.txt
       - run: flutter --version > scaffold/flutter_version.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -19,5 +27,8 @@ jobs:
             scaffold/.gitignore
             scaffold/analysis_options.yaml
             scaffold/pubspec.yaml
+            scaffold/pubspec.lock
+            scaffold/deps.txt
+            scaffold/build.txt
             scaffold/flutter_version.txt
           include-hidden-files: true
