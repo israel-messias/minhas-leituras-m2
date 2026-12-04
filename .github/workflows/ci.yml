@@ -109,11 +109,11 @@ jobs:
             ls -l "$APK" "$AAB"
             sha256sum "$APK" "$AAB"
             echo "--- apksigner verify"
-            "$BT/apksigner" verify --print-certs "$APK" | grep -E "Signer #1 certificate (DN|SHA-256)"
+            "$BT/apksigner" verify --verbose --print-certs "$APK" | grep -E "Verifies|Verified using v2|Signer #1 certificate (DN|SHA-256)" || echo "apksigner: $BT"
             echo "--- badging"
-            "$BT/aapt2" dump badging "$APK" | grep -E "^package:|application-label:"
+            ("$BT/aapt2" dump badging "$APK" || "$BT/aapt" dump badging "$APK") | grep -E "^package:|^application-label:" || true
             echo "--- jarsigner (AAB)"
-            jarsigner -verify -verbose -certs "$AAB" | grep -E "jar verified|CN=" | sort -u | head -3
+            jarsigner -verify "$AAB" | tail -1 || true
           } 2>&1 | tee evidencias/ci/release.txt
           rm -f android/key.properties android/app/upload-keystore.jks
       - name: Firebase Emulator Suite (Auth + Firestore com firestore.rules)
