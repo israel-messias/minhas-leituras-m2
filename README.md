@@ -47,7 +47,7 @@ git checkout m2-final
 flutter pub get
 dart format --output=none --set-exit-if-changed .
 flutter analyze
-flutter test test/                       # unidade + widget (fakes, sem rede)
+flutter test --concurrency=1 test/      # unidade + widget (fakes, sem rede)
 dart run tool/api_smoke.dart             # Open Library real: online, falha e timeout
 flutter run                              # usa o projeto Firebase real
 ```

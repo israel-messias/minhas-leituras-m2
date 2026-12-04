@@ -30,7 +30,7 @@ jobs:
       - name: flutter analyze
         run: flutter analyze 2>&1 | tee evidencias/ci/analyze.txt
       - name: Testes de unidade e widget
-        run: flutter test --reporter expanded test/ 2>&1 | tee evidencias/ci/testes.txt
+        run: flutter test --concurrency=1 --reporter expanded test/ 2>&1 | tee evidencias/ci/testes.txt
       - name: Serviço Web real (Open Library)
         run: dart run tool/api_smoke.dart 2>&1 | tee evidencias/ci/api_real.txt
       - uses: actions/upload-artifact@v4
