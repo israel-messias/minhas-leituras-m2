@@ -1,0 +1,37 @@
+rules_version = '2';
+
+// Minhas Leituras: cada documento de /readings pertence ao UID em ownerId.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function owns(data) {
+      return signedIn() && data.ownerId == request.auth.uid;
+    }
+
+    function validReading(data) {
+      return data.keys().hasOnly(['ownerId', 'title', 'author', 'isbn', 'status', 'updatedAtMs'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.author is string && data.author.size() <= 200
+        && (data.isbn == null || data.isbn is string)
+        && data.status in ['quero_ler', 'lendo', 'lido'];
+    }
+
+    match /readings/{readingId} {
+      allow read: if owns(resource.data);
+      allow create: if owns(request.resource.data) && validReading(request.resource.data);
+      allow update: if owns(resource.data)
+        && owns(request.resource.data)
+        && validReading(request.resource.data);
+      allow delete: if owns(resource.data);
+    }
+
+    // Qualquer outro caminho é negado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

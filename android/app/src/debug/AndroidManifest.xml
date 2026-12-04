@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Necessária para o Flutter tool e para o Firebase Emulator nos testes. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Somente no build debug: HTTP em texto claro para o Emulator Suite (10.0.2.2). -->
+    <application android:networkSecurityConfig="@xml/network_security_config"/>
+</manifest>
