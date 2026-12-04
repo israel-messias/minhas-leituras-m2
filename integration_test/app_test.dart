@@ -183,7 +183,7 @@ void main() {
       await tester.tap(find.byKey(const Key('add_Dom Casmurro')));
       await pumpUntil(tester, find.byIcon(Icons.check));
       await shot(tester, '05_busca_resultados');
-      await tester.pageBack();
+      Navigator.of(tester.element(find.byKey(const Key('search_field')))).pop();
       await pumpUntil(tester, find.byKey(const Key('reading_Dom Casmurro')));
 
       // CREATE pelo formulário; o scanner tem a câmera negada.
