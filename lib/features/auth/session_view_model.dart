@@ -10,8 +10,7 @@ enum SessionStatus { unknown, authenticated, unauthenticated }
 /// ViewModel da sessão: decide qual tela pode ser exibida e executa
 /// login, cadastro e logout.
 class SessionViewModel extends ChangeNotifier {
-  SessionViewModel(this._auth, {Future<void> Function(String uid)? onSignedOut})
-    : _onSignedOut = onSignedOut {
+  SessionViewModel(this._auth, {this.onSignedOut}) {
     _sub = _auth.authStateChanges().listen((user) {
       _user = user;
       _status = user == null
@@ -22,7 +21,9 @@ class SessionViewModel extends ChangeNotifier {
   }
 
   final AuthService _auth;
-  final Future<void> Function(String uid)? _onSignedOut;
+
+  /// Executado antes do logout (limpa o cache local do usuário).
+  final Future<void> Function(String uid)? onSignedOut;
   late final StreamSubscription<AppUser?> _sub;
 
   SessionStatus _status = SessionStatus.unknown;
@@ -43,7 +44,7 @@ class SessionViewModel extends ChangeNotifier {
 
   Future<void> signOut() async {
     final uid = _user?.uid;
-    if (uid != null) await _onSignedOut?.call(uid);
+    if (uid != null) await onSignedOut?.call(uid);
     await _auth.signOut();
   }
 

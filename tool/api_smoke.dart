@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 // Verificação do serviço Web real (Open Library), sem Flutter:
 //   dart run tool/api_smoke.dart
 // 1) busca real convertida em BookInfo; 2) URL inexistente tratada como falha.

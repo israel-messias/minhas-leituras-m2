@@ -22,27 +22,25 @@ class ReadingsResult {
 /// Escrita: somente online (estratégia offline somente leitura).
 class ReadingsRepository {
   ReadingsRepository({
-    required ReadingsRemoteSource remote,
-    required ReadingsLocalCache cache,
+    required this.remote,
+    required this.cache,
     this.timeout = const Duration(seconds: 8),
     DateTime Function()? clock,
-  }) : _remote = remote,
-       _cache = cache,
-       _clock = clock ?? DateTime.now;
+  }) : _clock = clock ?? DateTime.now;
 
-  final ReadingsRemoteSource _remote;
-  final ReadingsLocalCache _cache;
+  final ReadingsRemoteSource remote;
+  final ReadingsLocalCache cache;
   final Duration timeout;
   final DateTime Function() _clock;
 
   Future<ReadingsResult> fetch(String uid) async {
     try {
-      final items = await _remote.fetchAll(uid).timeout(timeout);
+      final items = await remote.fetchAll(uid).timeout(timeout);
       final now = _clock();
-      await _cache.save(uid, items, now);
+      await cache.save(uid, items, now);
       return ReadingsResult(items, DataOrigin.remote);
     } catch (_) {
-      final cached = _cache.load(uid);
+      final cached = cache.load(uid);
       if (cached != null) {
         return ReadingsResult(
           cached.items,
@@ -57,14 +55,14 @@ class ReadingsRepository {
     }
   }
 
-  Future<Reading> create(Reading draft) => _guard(() => _remote.create(draft));
+  Future<Reading> create(Reading draft) => _guard(() => remote.create(draft));
 
-  Future<void> update(Reading reading) => _guard(() => _remote.update(reading));
+  Future<void> update(Reading reading) => _guard(() => remote.update(reading));
 
-  Future<void> delete(String id) => _guard(() => _remote.delete(id));
+  Future<void> delete(String id) => _guard(() => remote.delete(id));
 
   /// Remove os dados locais do usuário (chamado no logout).
-  Future<void> clearLocal(String uid) => _cache.clear(uid);
+  Future<void> clearLocal(String uid) => cache.clear(uid);
 
   Future<T> _guard<T>(Future<T> Function() action) async {
     try {
