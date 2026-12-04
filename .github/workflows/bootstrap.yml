@@ -12,7 +12,7 @@ jobs:
       - working-directory: scaffold
         run: |
           flutter pub add firebase_core firebase_auth cloud_firestore http shared_preferences mobile_scanner permission_handler intl
-          flutter pub add --dev 'integration_test:{"sdk":"flutter"}'
+          flutter pub add 'dev:integration_test:{"sdk":"flutter"}' 'flutter_localizations:{"sdk":"flutter"}'
           flutter pub get
           flutter pub deps --style=compact > deps.txt
           flutter build apk --debug > build.txt 2>&1 || true
