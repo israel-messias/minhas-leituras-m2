@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:minhas_leituras/app.dart';
@@ -46,9 +48,12 @@ void main() {
       );
 
       remote.offline = false;
+      remote.gate = Completer<void>();
       await tester.tap(find.byKey(const Key('retry')));
       await tester.pump();
       expect(find.byKey(const Key('readings_loading')), findsOneWidget);
+      remote.gate!.complete();
+      remote.gate = null;
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('readings_error')), findsNothing);
