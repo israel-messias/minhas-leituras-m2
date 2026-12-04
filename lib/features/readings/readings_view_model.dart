@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../core/failures.dart';
 import '../../core/view_state.dart';
 import 'reading.dart';
-import 'readingsrepository.dart';
+import 'readings_repository.dart';
 
 /// ViewModel da lista de leituras do usuário autenticado.
 ///
