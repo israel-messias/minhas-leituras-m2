@@ -58,6 +58,8 @@ jobs:
           mkdir -p evidencias/ci
           npx -y firebase-tools@15 emulators:exec --only firestore --project demo-minhas-leituras \
             "npm --prefix tests/rules test" 2>&1 | tee evidencias/ci/regras.txt
+      - name: CRUD e regras no Firebase real (contas fictícias, removidas ao final)
+        run: node tests/rules/real_backend_check.mjs 2>&1 | grep -v "^\s*at " | tee evidencias/ci/backend_real.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: evidencias-regras, path: evidencias/ci }
